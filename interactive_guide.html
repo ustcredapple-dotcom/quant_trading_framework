@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>量化交易框架交互式学习指南</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --ink: #20242a;
+      --muted: #66707c;
+      --line: #dfe4ea;
+      --blue: #2563eb;
+      --green: #0f8a5f;
+      --amber: #b7791f;
+      --red: #b42318;
+      --code: #111827;
+      --shadow: 0 12px 30px rgba(31, 41, 55, 0.08);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(37, 99, 235, 0.08), rgba(37, 99, 235, 0) 260px),
+        var(--bg);
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 24px;
+      background: #101827;
+      color: #eef2ff;
+      overflow: auto;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: #e7f0ff;
+      color: #1d4ed8;
+      font-weight: 800;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: #aeb9cc;
+      font-size: 13px;
+    }
+
+    .progress-block {
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: #f8fafc;
+      font-size: 14px;
+    }
+
+    .bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: #60a5fa;
+      transition: width 180ms ease;
+    }
+
+    .step-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .step-tab {
+      width: 100%;
+      min-height: 56px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.04);
+      color: #dbeafe;
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .step-tab:hover,
+    .step-tab.active {
+      background: rgba(37, 99, 235, 0.32);
+      border-color: rgba(147, 197, 253, 0.55);
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.12);
+      color: #bfdbfe;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .step-tab.done .step-num {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .step-mini {
+      margin-top: 2px;
+      font-size: 12px;
+      color: #aeb9cc;
+    }
+
+    .check {
+      color: #86efac;
+      font-weight: 800;
+      visibility: hidden;
+    }
+
+    .step-tab.done .check {
+      visibility: visible;
+    }
+
+    .main {
+      min-width: 0;
+      padding: 28px;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .topbar h2 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: 0;
+    }
+
+    .topbar p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .icon-btn,
+    .primary-btn,
+    .plain-btn {
+      min-height: 38px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .icon-btn {
+      width: 40px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .primary-btn {
+      padding: 0 14px;
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .plain-btn {
+      padding: 0 12px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.75fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .lesson {
+      padding: 24px;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #edf4ff;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge.green {
+      background: #e9f8f1;
+      color: var(--green);
+    }
+
+    .lesson h3 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+
+    .lesson p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .section-title {
+      margin: 22px 0 10px;
+      font-size: 14px;
+      color: #111827;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .todo-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .todo-list label {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fbfcfe;
+      line-height: 1.6;
+      cursor: pointer;
+    }
+
+    .todo-list input {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--blue);
+    }
+
+    .codebox {
+      position: relative;
+      margin-top: 10px;
+      border-radius: var(--radius);
+      background: var(--code);
+      overflow: hidden;
+    }
+
+    .codebox pre {
+      margin: 0;
+      padding: 16px;
+      overflow: auto;
+      color: #e5e7eb;
+      line-height: 1.55;
+      font-size: 13px;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      min-height: 30px;
+      padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      cursor: pointer;
+    }
+
+    .side-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .mini-panel {
+      padding: 18px;
+    }
+
+    .mini-panel h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    .file-list,
+    .concept-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .file-list li,
+    .concept-list li {
+      padding: 10px;
+      border-radius: var(--radius);
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      line-height: 1.55;
+      color: #374151;
+      font-size: 14px;
+    }
+
+    .file-list code {
+      color: #1d4ed8;
+      word-break: break-word;
+    }
+
+    .note {
+      padding: 12px;
+      border-radius: var(--radius);
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #7c2d12;
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .complete-card {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid #bbf7d0;
+      background: #f0fdf4;
+      color: #14532d;
+      display: none;
+      line-height: 1.65;
+    }
+
+    .complete-card.show {
+      display: block;
+    }
+
+    @media (max-width: 980px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+      }
+
+      .content-grid,
+      .topbar {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .main,
+      .sidebar {
+        padding: 16px;
+      }
+
+      .lesson {
+        padding: 18px;
+      }
+
+      .topbar h2,
+      .lesson h3 {
+        font-size: 21px;
+      }
+
+      .step-tab {
+        grid-template-columns: 28px 1fr;
+      }
+
+      .check {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="mark">Q</div>
+        <div>
+          <h1>量化框架学习路径</h1>
+          <p>从零理解、运行、改造、扩展</p>
+        </div>
+      </div>
+
+      <div class="progress-block" aria-live="polite">
+        <div class="progress-top">
+          <strong>完成进度</strong>
+          <span id="progressText">0 / 8</span>
+        </div>
+        <div class="bar"><span id="progressBar"></span></div>
+      </div>
+
+      <nav class="step-list" id="stepList" aria-label="学习步骤"></nav>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2>今天就把第一轮闭环跑起来</h2>
+          <p>每一步只做一件事：先理解目标，再执行动作，最后勾选完成。你不需要一次学完所有金融知识，先把反馈循环建起来。</p>
+        </div>
+        <div class="actions">
+          <button class="icon-btn" id="prevBtn" title="上一步" aria-label="上一步">‹</button>
+          <button class="icon-btn" id="nextBtn" title="下一步" aria-label="下一步">›</button>
+          <button class="plain-btn" id="resetBtn">重置进度</button>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <section class="panel lesson">
+          <div class="badge-row">
+            <span class="badge" id="phaseBadge"></span>
+            <span class="badge green" id="timeBadge"></span>
+          </div>
+          <h3 id="lessonTitle"></h3>
+          <p id="lessonGoal"></p>
+
+          <h4 class="section-title">你现在要做什么</h4>
+          <ul class="todo-list" id="todoList"></ul>
+
+          <h4 class="section-title">运行命令</h4>
+          <div class="codebox">
+            <button class="copy-btn" id="copyBtn">复制</button>
+            <pre><code id="commandBlock"></code></pre>
+          </div>
+
+          <h4 class="section-title">完成判断</h4>
+          <p id="doneRule"></p>
+
+          <button class="primary-btn" id="markDoneBtn">标记本步完成</button>
+          <div class="complete-card" id="completeCard"></div>
+        </section>
+
+        <aside class="side-stack">
+          <section class="panel mini-panel">
+            <h3>本步要看的文件</h3>
+            <ul class="file-list" id="fileList"></ul>
+          </section>
+
+          <section class="panel mini-panel">
+            <h3>关键概念</h3>
+            <ul class="concept-list" id="conceptList"></ul>
+          </section>
+
+          <section class="panel mini-panel">
+            <h3>容易踩的坑</h3>
+            <div class="note" id="pitfall"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const steps = [
+      {
+        phase: "准备",
+        time: "20 分钟",
+        title: "确认你手上的框架能跑",
+        goal: "先不要急着学复杂策略。第一件事是确认代码、依赖、示例回测这条链路能完整跑通。",
+        todos: [
+          "打开项目目录 outputs/quant_trading_framework。",
+          "按 README 创建虚拟环境并安装依赖。",
+          "运行示例脚本，看到绩效指标和最终资产值。"
+        ],
+        command: "cd outputs/quant_trading_framework\npython -m venv .venv\n.\\.venv\\Scripts\\Activate.ps1\npython -m pip install -e .[dev]\npython examples/run_moving_average.py",
+        doneRule: "如果终端输出 total_return、sharpe_ratio、max_drawdown 和 Final equity，本步就算完成。",
+        files: ["README.md", "examples/run_moving_average.py", "pyproject.toml"],
+        concepts: ["虚拟环境：隔离本项目依赖。", "回测：用历史数据模拟策略表现。", "绩效指标：把结果压缩成可比较的数字。"],
+        pitfall: "不要用单次回测结果判断策略好坏。这里的目标只是验证框架闭环，不是证明均线策略能赚钱。"
+      },
+      {
+        phase: "数据",
+        time: "30 分钟",
+        title: "理解价格数据长什么样",
+        goal: "这个框架目前只要求一列 close 收盘价。先把数据格式吃透，后面扩展 OHLCV、复权、成交量才不会乱。",
+        todos: [
+          "阅读 src/qtf/data.py。",
+          "理解 Series 和 DataFrame 都会被规范化成带 close 列的 DataFrame。",
+          "自己造一小段价格数据，传给回测引擎。"
+        ],
+        command: "python -c \"import pandas as pd; from qtf.data import normalize_price_frame; s=pd.Series([100,101,99]); print(normalize_price_frame(s))\"",
+        doneRule: "如果你能解释为什么框架要求 close 列，以及缺失值会怎样处理，本步完成。",
+        files: ["src/qtf/data.py", "examples/run_moving_average.py"],
+        concepts: ["收盘价 close：最小可用价格序列。", "DatetimeIndex：金融时间序列通常要按日期索引。", "数据清洗：先排序、转数值、去掉无效价格。"],
+        pitfall: "真实行情数据会有复权、停牌、缺失、时区和币种问题。学习阶段先用干净数据，但心里要知道真实世界不干净。"
+      },
+      {
+        phase: "策略",
+        time: "40 分钟",
+        title: "看懂策略如何输出仓位",
+        goal: "本框架把策略简化成一个函数：输入历史价格，输出目标仓位。这个抽象很朴素，但非常适合入门。",
+        todos: [
+          "阅读 src/qtf/strategy.py。",
+          "比较 BuyAndHoldStrategy 和 MovingAverageCrossStrategy。",
+          "改一次 fast_window 和 slow_window，观察结果变化。"
+        ],
+        command: "python examples/run_moving_average.py\n# 然后编辑 examples/run_moving_average.py 中的 fast_window 和 slow_window 再运行一次",
+        doneRule: "如果你能说清楚 target_weight 为 0、1、-1 分别代表什么，本步完成。",
+        files: ["src/qtf/strategy.py", "examples/run_moving_average.py"],
+        concepts: ["目标仓位：策略想持有多少风险资产。", "均线：价格的滚动平均。", "趋势跟随：上涨趋势中持有，下跌趋势中离场或做空。"],
+        pitfall: "策略不能偷看未来。generate_signals 可以用当前和过去的数据，但回测执行时必须延迟到下一期。"
+      },
+      {
+        phase: "回测",
+        time: "50 分钟",
+        title: "拆开回测引擎的关键逻辑",
+        goal: "真正重要的是回测引擎。你要重点理解收益、仓位延迟、换手成本和净值曲线是怎么计算的。",
+        todos: [
+          "阅读 src/qtf/backtest.py。",
+          "找到 target.shift(1) 这一行。",
+          "手算一个三天价格例子，再和测试结果对照。"
+        ],
+        command: "python -m pytest tests/test_backtest.py -q",
+        doneRule: "如果你能解释为什么第一天 held_weight 是 0，而不是 1，本步完成。",
+        files: ["src/qtf/backtest.py", "tests/test_backtest.py"],
+        concepts: ["未来函数：使用当时还不知道的信息。", "pct_change：价格收益率。", "turnover：仓位变化，用来估算交易成本。"],
+        pitfall: "很多看起来惊人的策略，其实只是未来函数。shift(1) 是入门阶段最值得养成的警觉。"
+      },
+      {
+        phase: "指标",
+        time: "35 分钟",
+        title: "用指标描述策略表现",
+        goal: "收益不是唯一目标。你还要同时看波动、回撤、夏普和胜率，慢慢建立风险收益的感觉。",
+        todos: [
+          "阅读 src/qtf/metrics.py。",
+          "记录一次示例策略的 total_return 和 max_drawdown。",
+          "改动均线参数后比较指标变化。"
+        ],
+        command: "python examples/run_moving_average.py",
+        doneRule: "如果你能解释最大回撤为什么通常是负数，本步完成。",
+        files: ["src/qtf/metrics.py", "examples/run_moving_average.py"],
+        concepts: ["总收益：最终净值相对初始净值的变化。", "最大回撤：从高点跌到低点的最大幅度。", "夏普比率：单位波动带来的超额收益。"],
+        pitfall: "不要只优化夏普或收益。样本内过度调参会让策略在历史里漂亮、在未来里难看。"
+      },
+      {
+        phase: "实验",
+        time: "60 分钟",
+        title: "写第一个你自己的策略",
+        goal: "现在开始动手。先写一个非常简单的策略，比如价格高于 20 日均线时持有，否则空仓。",
+        todos: [
+          "在 src/qtf/strategy.py 里新增一个策略类。",
+          "让它继承 Strategy 并实现 generate_signals。",
+          "在 examples 里写一个新脚本调用它。"
+        ],
+        command: "class PriceAboveMovingAverageStrategy(Strategy):\n    def __init__(self, window=20):\n        self.window = window\n\n    def generate_signals(self, prices):\n        close = prices[\"close\"]\n        ma = close.rolling(self.window).mean()\n        signal = (close > ma).astype(float)\n        signal[ma.isna()] = 0.0\n        return signal.rename(\"target_weight\")",
+        doneRule: "如果新策略可以被 BacktestEngine.run 调用，并输出 summary，本步完成。",
+        files: ["src/qtf/strategy.py", "examples/"],
+        concepts: ["继承：复用 Strategy 接口。", "滚动窗口：只用最近一段历史计算信号。", "实验记录：每次改动都记录参数和结果。"],
+        pitfall: "先让策略简单到你能手算。复杂策略不是高级的标志，可解释、可验证才是。"
+      },
+      {
+        phase: "真实数据",
+        time: "90 分钟",
+        title: "接入一份真实 CSV 行情",
+        goal: "用真实数据替换合成数据。先从 CSV 开始，因为文件是可检查、可复现、最适合学习的形式。",
+        todos: [
+          "准备一个至少包含 date 和 close 两列的 CSV。",
+          "用 load_price_csv 读取它。",
+          "把示例脚本里的 make_synthetic_prices 替换成 CSV 数据。"
+        ],
+        command: "from qtf.data import load_price_csv\nprices = load_price_csv(\"data/your_prices.csv\")\nresult = engine.run(prices, strategy)\nprint(result.summary())",
+        doneRule: "如果同一个 CSV 每次运行都得到相同结果，本步完成。",
+        files: ["src/qtf/data.py", "examples/run_moving_average.py"],
+        concepts: ["可复现：同样输入得到同样输出。", "数据供应商：不同来源的价格定义可能不同。", "复权价格：股票回测通常必须考虑分红和拆股。"],
+        pitfall: "不要混用未复权和复权价格。股票长期回测里，这会严重扭曲收益。"
+      },
+      {
+        phase: "扩展",
+        time: "2 小时",
+        title: "决定下一轮工程方向",
+        goal: "第一轮闭环完成后，你可以选择扩展方向。最推荐先做结果图表和实验记录，因为它们会立刻提高学习效率。",
+        todos: [
+          "选择一个扩展方向：图表、多资产、风险控制、参数扫描或真实数据下载。",
+          "把需求写成 3 到 5 条清晰功能。",
+          "每次只实现一个小功能，并补一个测试。"
+        ],
+        command: "推荐下一步：\n1. 画 equity 曲线和 drawdown 曲线\n2. 加入参数扫描 fast_window / slow_window\n3. 把每次实验结果保存成 CSV\n4. 再考虑多资产组合",
+        doneRule: "如果你能明确下一轮要实现哪一个功能，并知道它验证什么问题，本步完成。",
+        files: ["README.md", "src/qtf/backtest.py", "src/qtf/metrics.py"],
+        concepts: ["实验管理：记录参数、数据版本和结果。", "风险控制：限制亏损和极端仓位。", "多资产组合：从单一标的扩展到资产权重矩阵。"],
+        pitfall: "不要太早追求实盘。先把研究闭环、测试、记录和风控补齐，后面接券商接口才有意义。"
+      }
+    ];
+
+    const storageKey = "qtf-interactive-guide-v1";
+    let state = loadState();
+    let activeIndex = state.activeIndex || 0;
+
+    const stepList = document.getElementById("stepList");
+    const progressText = document.getElementById("progressText");
+    const progressBar = document.getElementById("progressBar");
+    const phaseBadge = document.getElementById("phaseBadge");
+    const timeBadge = document.getElementById("timeBadge");
+    const lessonTitle = document.getElementById("lessonTitle");
+    const lessonGoal = document.getElementById("lessonGoal");
+    const todoList = document.getElementById("todoList");
+    const commandBlock = document.getElementById("commandBlock");
+    const doneRule = document.getElementById("doneRule");
+    const fileList = document.getElementById("fileList");
+    const conceptList = document.getElementById("conceptList");
+    const pitfall = document.getElementById("pitfall");
+    const completeCard = document.getElementById("completeCard");
+
+    document.getElementById("prevBtn").addEventListener("click", () => setActive(Math.max(0, activeIndex - 1)));
+    document.getElementById("nextBtn").addEventListener("click", () => setActive(Math.min(steps.length - 1, activeIndex + 1)));
+    document.getElementById("markDoneBtn").addEventListener("click", markStepDone);
+    document.getElementById("resetBtn").addEventListener("click", resetProgress);
+    document.getElementById("copyBtn").addEventListener("click", copyCommand);
+
+    render();
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(storageKey)) || { done: {}, todos: {}, activeIndex: 0 };
+      } catch {
+        return { done: {}, todos: {}, activeIndex: 0 };
+      }
+    }
+
+    function saveState() {
+      state.activeIndex = activeIndex;
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    }
+
+    function render() {
+      renderSteps();
+      renderLesson();
+      renderProgress();
+      saveState();
+    }
+
+    function renderSteps() {
+      stepList.innerHTML = "";
+      steps.forEach((step, index) => {
+        const tab = document.createElement("button");
+        tab.className = "step-tab" + (index === activeIndex ? " active" : "") + (state.done[index] ? " done" : "");
+        tab.type = "button";
+        tab.addEventListener("click", () => setActive(index));
+        tab.innerHTML = `
+          <span class="step-num">${state.done[index] ? "✓" : index + 1}</span>
+          <span>
+            <span class="step-title">${step.title}</span>
+            <span class="step-mini">${step.phase} · ${step.time}</span>
+          </span>
+          <span class="check">✓</span>
+        `;
+        stepList.appendChild(tab);
+      });
+    }
+
+    function renderLesson() {
+      const step = steps[activeIndex];
+      phaseBadge.textContent = step.phase;
+      timeBadge.textContent = step.time;
+      lessonTitle.textContent = `${activeIndex + 1}. ${step.title}`;
+      lessonGoal.textContent = step.goal;
+      commandBlock.textContent = step.command;
+      doneRule.textContent = step.doneRule;
+      pitfall.textContent = step.pitfall;
+
+      todoList.innerHTML = "";
+      const todoState = state.todos[activeIndex] || {};
+      step.todos.forEach((item, todoIndex) => {
+        const li = document.createElement("li");
+        const id = `todo-${activeIndex}-${todoIndex}`;
+        li.innerHTML = `
+          <label for="${id}">
+            <input id="${id}" type="checkbox" ${todoState[todoIndex] ? "checked" : ""}>
+            <span>${item}</span>
+          </label>
+        `;
+        li.querySelector("input").addEventListener("change", (event) => {
+          if (!state.todos[activeIndex]) state.todos[activeIndex] = {};
+          state.todos[activeIndex][todoIndex] = event.target.checked;
+          maybeAutoComplete();
+          renderProgress();
+          saveState();
+        });
+        todoList.appendChild(li);
+      });
+
+      fileList.innerHTML = step.files.map((file) => `<li><code>${file}</code></li>`).join("");
+      conceptList.innerHTML = step.concepts.map((concept) => `<li>${concept}</li>`).join("");
+      completeCard.className = "complete-card" + (state.done[activeIndex] ? " show" : "");
+      completeCard.textContent = state.done[activeIndex]
+        ? "这一步已经完成。你可以进入下一步，或者回头修改实验参数再跑一遍。"
+        : "";
+    }
+
+    function renderProgress() {
+      const doneCount = Object.values(state.done).filter(Boolean).length;
+      const percent = Math.round(doneCount / steps.length * 100);
+      progressText.textContent = `${doneCount} / ${steps.length}`;
+      progressBar.style.width = `${percent}%`;
+    }
+
+    function setActive(index) {
+      activeIndex = index;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function markStepDone() {
+      state.done[activeIndex] = true;
+      const todoState = {};
+      steps[activeIndex].todos.forEach((_, index) => {
+        todoState[index] = true;
+      });
+      state.todos[activeIndex] = todoState;
+      render();
+    }
+
+    function maybeAutoComplete() {
+      const todoState = state.todos[activeIndex] || {};
+      const allDone = steps[activeIndex].todos.every((_, index) => todoState[index]);
+      if (allDone) {
+        state.done[activeIndex] = true;
+      }
+    }
+
+    function resetProgress() {
+      if (!confirm("确定要清空所有勾选进度吗？")) return;
+      state = { done: {}, todos: {}, activeIndex: 0 };
+      activeIndex = 0;
+      render();
+    }
+
+    async function copyCommand() {
+      try {
+        await navigator.clipboard.writeText(commandBlock.textContent);
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "已复制";
+        setTimeout(() => {
+          btn.textContent = "复制";
+        }, 1200);
+      } catch {
+        alert("复制失败，可以手动选中命令复制。");
+      }
+    }
+  </script>
+</body>
+</html>
+
