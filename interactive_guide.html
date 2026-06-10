@@ -8,13 +8,15 @@
     :root {
       --bg: #f6f7f9;
       --panel: #ffffff;
-      --ink: #20242a;
-      --muted: #66707c;
-      --line: #dfe4ea;
+      --ink: #1f242d;
+      --muted: #64717f;
+      --line: #dde4ec;
       --blue: #2563eb;
+      --blue-2: #e9f1ff;
       --green: #0f8a5f;
-      --amber: #b7791f;
-      --red: #b42318;
+      --green-2: #eaf8f1;
+      --amber: #9a6700;
+      --amber-2: #fff7e6;
       --code: #111827;
       --shadow: 0 12px 30px rgba(31, 41, 55, 0.08);
       --radius: 8px;
@@ -34,8 +36,7 @@
     }
 
     button,
-    input,
-    select {
+    input {
       font: inherit;
     }
 
@@ -50,9 +51,9 @@
       top: 0;
       height: 100vh;
       padding: 24px;
-      background: #101827;
-      color: #eef2ff;
       overflow: auto;
+      color: #eef2ff;
+      background: #101827;
     }
 
     .brand {
@@ -68,8 +69,8 @@
       border-radius: 8px;
       display: grid;
       place-items: center;
-      background: #e7f0ff;
       color: #1d4ed8;
+      background: #e7f0ff;
       font-weight: 800;
     }
 
@@ -88,16 +89,15 @@
 
     .progress-block {
       padding: 14px;
-      background: rgba(255, 255, 255, 0.08);
+      margin-bottom: 18px;
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: var(--radius);
-      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .progress-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       gap: 10px;
       margin-bottom: 10px;
       color: #f8fafc;
@@ -106,9 +106,9 @@
 
     .bar {
       height: 8px;
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
       overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
     }
 
     .bar span {
@@ -126,24 +126,24 @@
 
     .step-tab {
       width: 100%;
-      min-height: 56px;
+      min-height: 58px;
       padding: 10px 12px;
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: var(--radius);
-      background: rgba(255, 255, 255, 0.04);
-      color: #dbeafe;
       display: grid;
       grid-template-columns: 28px 1fr auto;
       gap: 10px;
       align-items: center;
+      color: #dbeafe;
+      background: rgba(255, 255, 255, 0.04);
       text-align: left;
       cursor: pointer;
     }
 
     .step-tab:hover,
     .step-tab.active {
-      background: rgba(37, 99, 235, 0.32);
       border-color: rgba(147, 197, 253, 0.55);
+      background: rgba(37, 99, 235, 0.32);
     }
 
     .step-num {
@@ -152,33 +152,35 @@
       border-radius: 50%;
       display: grid;
       place-items: center;
-      background: rgba(255, 255, 255, 0.12);
       color: #bfdbfe;
+      background: rgba(255, 255, 255, 0.12);
       font-size: 13px;
       font-weight: 700;
     }
 
     .step-tab.done .step-num {
-      background: #16a34a;
       color: #ffffff;
+      background: #16a34a;
     }
 
     .step-title {
+      display: block;
+      color: #f8fafc;
       font-size: 14px;
       font-weight: 700;
-      color: #f8fafc;
     }
 
     .step-mini {
+      display: block;
       margin-top: 2px;
-      font-size: 12px;
       color: #aeb9cc;
+      font-size: 12px;
     }
 
     .check {
+      visibility: hidden;
       color: #86efac;
       font-weight: 800;
-      visibility: hidden;
     }
 
     .step-tab.done .check {
@@ -194,37 +196,37 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 16px;
-      align-items: center;
-      margin-bottom: 20px;
+      align-items: start;
+      margin-bottom: 18px;
     }
 
     .topbar h2 {
       margin: 0;
-      font-size: 26px;
+      font-size: 27px;
       letter-spacing: 0;
     }
 
     .topbar p {
-      margin: 6px 0 0;
+      margin: 8px 0 0;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
     .actions {
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
       justify-content: flex-end;
+      gap: 8px;
     }
 
     .icon-btn,
     .primary-btn,
     .plain-btn {
       min-height: 38px;
-      border-radius: var(--radius);
       border: 1px solid var(--line);
-      background: var(--panel);
+      border-radius: var(--radius);
       color: var(--ink);
+      background: var(--panel);
       cursor: pointer;
     }
 
@@ -237,9 +239,9 @@
 
     .primary-btn {
       padding: 0 14px;
-      background: var(--blue);
       border-color: var(--blue);
       color: #ffffff;
+      background: var(--blue);
       font-weight: 700;
     }
 
@@ -247,18 +249,56 @@
       padding: 0 12px;
     }
 
-    .content-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.75fr);
-      gap: 18px;
-      align-items: start;
-    }
-
     .panel {
-      background: var(--panel);
       border: 1px solid var(--line);
       border-radius: var(--radius);
+      background: var(--panel);
       box-shadow: var(--shadow);
+    }
+
+    .primer {
+      margin-bottom: 18px;
+      padding: 20px;
+    }
+
+    .primer h3 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .primer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .primer-card {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fbfcfe;
+    }
+
+    .primer-card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #111827;
+      font-size: 14px;
+    }
+
+    .primer-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.75fr);
+      gap: 18px;
+      align-items: start;
     }
 
     .lesson {
@@ -267,23 +307,23 @@
 
     .badge-row {
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
     .badge {
       padding: 5px 9px;
       border-radius: 999px;
-      background: #edf4ff;
       color: #1d4ed8;
+      background: var(--blue-2);
       font-size: 12px;
       font-weight: 700;
     }
 
     .badge.green {
-      background: #e9f8f1;
       color: var(--green);
+      background: var(--green-2);
     }
 
     .lesson h3 {
@@ -292,21 +332,52 @@
       letter-spacing: 0;
     }
 
-    .lesson p {
+    .lead {
       margin: 0 0 16px;
       color: var(--muted);
       line-height: 1.75;
     }
 
-    .section-title {
-      margin: 22px 0 10px;
-      font-size: 14px;
-      color: #111827;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+    .explain-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
     }
 
-    .todo-list {
+    .explain-box {
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #fbfcfe;
+    }
+
+    .explain-box strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #111827;
+      font-size: 14px;
+    }
+
+    .explain-box p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .section-title {
+      margin: 22px 0 10px;
+      color: #111827;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .todo-list,
+    .plain-list,
+    .file-list,
+    .concept-list {
       display: grid;
       gap: 10px;
       margin: 0;
@@ -323,7 +394,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: #fbfcfe;
-      line-height: 1.6;
+      line-height: 1.65;
       cursor: pointer;
     }
 
@@ -334,12 +405,29 @@
       accent-color: var(--blue);
     }
 
+    .plain-list li,
+    .file-list li,
+    .concept-list li {
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: #374151;
+      background: #f8fafc;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .file-list code {
+      color: #1d4ed8;
+      word-break: break-word;
+    }
+
     .codebox {
       position: relative;
       margin-top: 10px;
+      overflow: hidden;
       border-radius: var(--radius);
       background: var(--code);
-      overflow: hidden;
     }
 
     .codebox pre {
@@ -359,8 +447,8 @@
       padding: 0 10px;
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.08);
       color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
       cursor: pointer;
     }
 
@@ -379,49 +467,24 @@
       letter-spacing: 0;
     }
 
-    .file-list,
-    .concept-list {
-      display: grid;
-      gap: 8px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .file-list li,
-    .concept-list li {
-      padding: 10px;
-      border-radius: var(--radius);
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      line-height: 1.55;
-      color: #374151;
-      font-size: 14px;
-    }
-
-    .file-list code {
-      color: #1d4ed8;
-      word-break: break-word;
-    }
-
     .note {
       padding: 12px;
-      border-radius: var(--radius);
-      background: #fff7ed;
       border: 1px solid #fed7aa;
+      border-radius: var(--radius);
       color: #7c2d12;
+      background: var(--amber-2);
       line-height: 1.65;
       font-size: 14px;
     }
 
     .complete-card {
+      display: none;
       margin-top: 18px;
       padding: 16px;
-      border-radius: var(--radius);
       border: 1px solid #bbf7d0;
-      background: #f0fdf4;
+      border-radius: var(--radius);
       color: #14532d;
-      display: none;
+      background: #f0fdf4;
       line-height: 1.65;
     }
 
@@ -429,7 +492,7 @@
       display: block;
     }
 
-    @media (max-width: 980px) {
+    @media (max-width: 1050px) {
       .app {
         grid-template-columns: 1fr;
       }
@@ -440,7 +503,8 @@
       }
 
       .content-grid,
-      .topbar {
+      .topbar,
+      .primer-grid {
         grid-template-columns: 1fr;
       }
 
@@ -449,19 +513,24 @@
       }
     }
 
-    @media (max-width: 620px) {
+    @media (max-width: 680px) {
       .main,
       .sidebar {
         padding: 16px;
       }
 
-      .lesson {
+      .lesson,
+      .primer {
         padding: 18px;
       }
 
       .topbar h2,
       .lesson h3 {
         font-size: 21px;
+      }
+
+      .explain-grid {
+        grid-template-columns: 1fr;
       }
 
       .step-tab {
@@ -499,8 +568,8 @@
     <main class="main">
       <div class="topbar">
         <div>
-          <h2>今天就把第一轮闭环跑起来</h2>
-          <p>每一步只做一件事：先理解目标，再执行动作，最后勾选完成。你不需要一次学完所有金融知识，先把反馈循环建起来。</p>
+          <h2>先建立一个能反复实验的研究闭环</h2>
+          <p>你不需要一开始就懂所有金融术语。量化学习最重要的第一步，是拥有一个可以稳定回答“如果这样交易，历史上会怎样”的工具。</p>
         </div>
         <div class="actions">
           <button class="icon-btn" id="prevBtn" title="上一步" aria-label="上一步">‹</button>
@@ -509,6 +578,24 @@
         </div>
       </div>
 
+      <section class="panel primer">
+        <h3>开始前先回答三个问题</h3>
+        <div class="primer-grid">
+          <div class="primer-card">
+            <strong>什么是“框架”？</strong>
+            <p>框架不是某一个策略，也不是某一个神奇模型。它是一套固定流程：准备数据、生成信号、模拟交易、计算结果、记录实验。以后你换策略、换数据、换指标，都尽量不重写整套流程。</p>
+          </div>
+          <div class="primer-card">
+            <strong>为什么你需要框架？</strong>
+            <p>因为量化研究很容易变成零散脚本。没有框架时，每次实验都可能口径不同、结果不可复现、错误难定位。有框架后，你可以把精力放在问题本身，而不是反复搭临时工具。</p>
+          </div>
+          <div class="primer-card">
+            <strong>这个框架里有什么？</strong>
+            <p>现在它包含四块核心：数据清洗、策略接口、回测引擎、绩效指标。还有示例策略、测试和这个交互指南。它很小，正因为小，你可以把每一行都看懂。</p>
+          </div>
+        </div>
+      </section>
+
       <div class="content-grid">
         <section class="panel lesson">
           <div class="badge-row">
@@ -516,7 +603,21 @@
             <span class="badge green" id="timeBadge"></span>
           </div>
           <h3 id="lessonTitle"></h3>
-          <p id="lessonGoal"></p>
+          <p class="lead" id="lessonGoal"></p>
+
+          <div class="explain-grid">
+            <div class="explain-box">
+              <strong>为什么要做这一步</strong>
+              <p id="lessonWhy"></p>
+            </div>
+            <div class="explain-box">
+              <strong>做完你应该得到什么</strong>
+              <p id="lessonOutcome"></p>
+            </div>
+          </div>
+
+          <h4 class="section-title">背景解释</h4>
+          <ul class="plain-list" id="backgroundList"></ul>
 
           <h4 class="section-title">你现在要做什么</h4>
           <ul class="todo-list" id="todoList"></ul>
@@ -528,7 +629,7 @@
           </div>
 
           <h4 class="section-title">完成判断</h4>
-          <p id="doneRule"></p>
+          <p class="lead" id="doneRule"></p>
 
           <button class="primary-btn" id="markDoneBtn">标记本步完成</button>
           <div class="complete-card" id="completeCard"></div>
@@ -546,6 +647,11 @@
           </section>
 
           <section class="panel mini-panel">
+            <h3>自测问题</h3>
+            <ul class="concept-list" id="questionList"></ul>
+          </section>
+
+          <section class="panel mini-panel">
             <h3>容易踩的坑</h3>
             <div class="note" id="pitfall"></div>
           </section>
@@ -558,114 +664,248 @@
     const steps = [
       {
         phase: "准备",
-        time: "20 分钟",
+        time: "30 分钟",
         title: "确认你手上的框架能跑",
-        goal: "先不要急着学复杂策略。第一件事是确认代码、依赖、示例回测这条链路能完整跑通。",
+        goal: "先把最小闭环跑起来：代码能导入、依赖能安装、示例能输出结果、测试能验证关键逻辑。这个阶段不评价策略好坏，只确认研究工具是活的。",
+        why: "量化研究不是只写一个预测函数。你需要一条从数据到结果的流水线。如果第一天就能跑通这条线，后面每学一个概念都能马上放进系统里验证。",
+        outcome: "你会看到一组绩效指标，例如 total_return、sharpe_ratio、max_drawdown 和 Final equity。它们说明示例策略已经经过数据、策略、回测、指标这四个环节。",
+        background: [
+          "框架可以理解成“反复做同一类事情的固定骨架”。做饭时厨房有台面、刀具、锅和调料区；量化研究里也需要数据、策略、交易模拟和结果评估。",
+          "为什么不是先学一大堆金融理论？因为抽象理论需要反馈。框架给你反馈：改一个参数、换一个策略、加一个成本，结果立刻变化。",
+          "为什么要用虚拟环境？Python 项目会依赖很多第三方包，比如 pandas、numpy、pytest。虚拟环境把这些包装在本项目自己的小房间里，不污染你电脑上的其他项目，也避免版本冲突。",
+          "依赖冲突的例子：项目 A 需要 pandas 2.x，项目 B 只能用 pandas 1.x。如果都装在全局 Python 里，很容易互相破坏。虚拟环境让每个项目有自己的依赖清单。"
+        ],
         todos: [
           "打开项目目录 outputs/quant_trading_framework。",
-          "按 README 创建虚拟环境并安装依赖。",
-          "运行示例脚本，看到绩效指标和最终资产值。"
+          "创建虚拟环境 .venv，并激活它。",
+          "安装本项目依赖和开发依赖。",
+          "运行示例脚本，看到绩效指标和最终资产值。",
+          "运行测试，确认回测里的关键逻辑没有被改坏。"
         ],
-        command: "cd outputs/quant_trading_framework\npython -m venv .venv\n.\\.venv\\Scripts\\Activate.ps1\npython -m pip install -e .[dev]\npython examples/run_moving_average.py",
-        doneRule: "如果终端输出 total_return、sharpe_ratio、max_drawdown 和 Final equity，本步就算完成。",
-        files: ["README.md", "examples/run_moving_average.py", "pyproject.toml"],
-        concepts: ["虚拟环境：隔离本项目依赖。", "回测：用历史数据模拟策略表现。", "绩效指标：把结果压缩成可比较的数字。"],
-        pitfall: "不要用单次回测结果判断策略好坏。这里的目标只是验证框架闭环，不是证明均线策略能赚钱。"
+        command: "cd outputs/quant_trading_framework\npython -m venv .venv\n.\\.venv\\Scripts\\Activate.ps1\npython -m pip install -e .[dev]\npython examples/run_moving_average.py\npython -m pytest",
+        doneRule: "如果示例输出绩效指标，并且测试显示通过，本步完成。如果 pytest 暂时不可用，先确认示例能跑通，再回到 README 重新安装 .[dev]。",
+        files: ["README.md", "pyproject.toml", "examples/run_moving_average.py", "tests/test_backtest.py"],
+        concepts: [
+          "框架：一套可复用的研究流程，而不是单个策略。",
+          "虚拟环境：给本项目单独准备的 Python 依赖空间。",
+          "pyproject.toml：记录项目名称、Python 版本要求和依赖。",
+          "闭环：输入数据，运行策略，得到结果，再根据结果修改想法。"
+        ],
+        questions: [
+          "如果不用虚拟环境，未来可能遇到什么依赖问题？",
+          "这个框架的四个核心环节分别是什么？",
+          "为什么第一步不是判断策略能不能赚钱？"
+        ],
+        pitfall: "不要把示例策略的收益当成结论。第一步是在确认工具链可靠，不是在证明均线策略有效。"
       },
       {
         phase: "数据",
-        time: "30 分钟",
+        time: "40 分钟",
         title: "理解价格数据长什么样",
-        goal: "这个框架目前只要求一列 close 收盘价。先把数据格式吃透，后面扩展 OHLCV、复权、成交量才不会乱。",
+        goal: "这个框架目前只要求一列 close 收盘价。先把数据格式吃透，后面扩展开盘价、最高价、最低价、成交量和复权价格才不会乱。",
+        why: "量化系统里，数据是所有结论的地基。策略看起来再聪明，如果输入数据错了，回测结果也会错得很自信。",
+        outcome: "你会知道框架如何把 Series 或 DataFrame 整理成统一格式，并理解为什么所有策略都从同一种数据结构开始。",
+        background: [
+          "价格序列通常按日期排列。每一行是一段时间，比如一天；每一列是一种信息，比如 close 收盘价。",
+          "这个入门框架先只使用 close，是为了降低复杂度。等你理解闭环后，再加入 open、high、low、volume 更自然。",
+          "normalize_price_frame 会排序、把 close 转成数字、删除无效价格。这些都是现实数据进入系统前的基础清洗。",
+          "真实交易里还要处理复权、停牌、缺失值、时区、交易日历和不同数据源口径。学习阶段先不急着全做。"
+        ],
         todos: [
           "阅读 src/qtf/data.py。",
           "理解 Series 和 DataFrame 都会被规范化成带 close 列的 DataFrame。",
-          "自己造一小段价格数据，传给回测引擎。"
+          "自己造一小段价格数据，传给 normalize_price_frame。",
+          "思考：如果 close 里有空值或非数字，框架会怎么处理？"
         ],
         command: "python -c \"import pandas as pd; from qtf.data import normalize_price_frame; s=pd.Series([100,101,99]); print(normalize_price_frame(s))\"",
         doneRule: "如果你能解释为什么框架要求 close 列，以及缺失值会怎样处理，本步完成。",
         files: ["src/qtf/data.py", "examples/run_moving_average.py"],
-        concepts: ["收盘价 close：最小可用价格序列。", "DatetimeIndex：金融时间序列通常要按日期索引。", "数据清洗：先排序、转数值、去掉无效价格。"],
-        pitfall: "真实行情数据会有复权、停牌、缺失、时区和币种问题。学习阶段先用干净数据，但心里要知道真实世界不干净。"
+        concepts: [
+          "close：收盘价，最小可用价格序列。",
+          "DatetimeIndex：金融时间序列通常要按日期索引。",
+          "数据清洗：排序、转数值、去掉无效价格。",
+          "数据口径：不同数据源对价格和复权的定义可能不同。"
+        ],
+        questions: [
+          "为什么价格数据需要按时间排序？",
+          "只用 close 有什么好处和局限？",
+          "真实股票数据为什么常常需要复权？"
+        ],
+        pitfall: "不要混用不同口径的数据。比如一段用复权价格，一段用未复权价格，长期回测会被严重扭曲。"
       },
       {
         phase: "策略",
-        time: "40 分钟",
+        time: "45 分钟",
         title: "看懂策略如何输出仓位",
-        goal: "本框架把策略简化成一个函数：输入历史价格，输出目标仓位。这个抽象很朴素，但非常适合入门。",
+        goal: "本框架把策略简化成一个函数：输入历史价格，输出目标仓位。这个抽象很朴素，但适合入门，也方便以后扩展。",
+        why: "策略如果没有统一接口，回测引擎就不知道怎么调用它。统一成 target_weight 后，你可以替换策略而不改回测引擎。",
+        outcome: "你会理解 BuyAndHoldStrategy 和 MovingAverageCrossStrategy 的差异，并能改动均线参数观察结果变化。",
+        background: [
+          "策略不是直接告诉系统“买 100 股”，而是先告诉系统“我想持有多少比例”。这里 1 表示满仓做多，0 表示空仓，-1 表示做空。",
+          "目标仓位是一种清晰的中间语言。策略负责产生目标，回测引擎负责把目标变成收益、成本和净值曲线。",
+          "均线交叉策略的直觉是：短期均线高于长期均线，说明近期价格相对强，持有；否则离场。",
+          "这个策略很基础，不代表它一定赚钱。它的价值是结构清楚，适合理解框架。"
+        ],
         todos: [
           "阅读 src/qtf/strategy.py。",
           "比较 BuyAndHoldStrategy 和 MovingAverageCrossStrategy。",
-          "改一次 fast_window 和 slow_window，观察结果变化。"
+          "改一次 fast_window 和 slow_window。",
+          "重新运行示例，观察总收益、回撤和夏普如何变化。"
         ],
-        command: "python examples/run_moving_average.py\n# 然后编辑 examples/run_moving_average.py 中的 fast_window 和 slow_window 再运行一次",
+        command: "python examples/run_moving_average.py\n# 然后编辑 examples/run_moving_average.py 中的 fast_window 和 slow_window，再运行一次",
         doneRule: "如果你能说清楚 target_weight 为 0、1、-1 分别代表什么，本步完成。",
         files: ["src/qtf/strategy.py", "examples/run_moving_average.py"],
-        concepts: ["目标仓位：策略想持有多少风险资产。", "均线：价格的滚动平均。", "趋势跟随：上涨趋势中持有，下跌趋势中离场或做空。"],
-        pitfall: "策略不能偷看未来。generate_signals 可以用当前和过去的数据，但回测执行时必须延迟到下一期。"
+        concepts: [
+          "目标仓位：策略想持有多少风险资产。",
+          "均线：价格的滚动平均。",
+          "趋势跟随：上涨趋势中持有，下跌趋势中离场或做空。",
+          "策略接口：所有策略都实现 generate_signals。"
+        ],
+        questions: [
+          "为什么策略只输出仓位，而不直接计算收益？",
+          "fast_window 小于 slow_window 的直觉是什么？",
+          "long_only=True 和 False 会带来什么差异？"
+        ],
+        pitfall: "策略不能偷看未来。generate_signals 可以计算历史信号，但回测执行时必须延迟到下一期。"
       },
       {
         phase: "回测",
-        time: "50 分钟",
+        time: "60 分钟",
         title: "拆开回测引擎的关键逻辑",
-        goal: "真正重要的是回测引擎。你要重点理解收益、仓位延迟、换手成本和净值曲线是怎么计算的。",
+        goal: "回测引擎是框架的心脏。你要重点理解收益、仓位延迟、换手成本和净值曲线是怎么计算的。",
+        why: "很多量化错误不是策略想法错，而是回测方式错。只要执行时点、成本、收益计算有一点偏差，结果就会变得不可信。",
+        outcome: "你会理解为什么 target 要 shift(1)，为什么交易成本按仓位变化计算，以及 equity 曲线怎么从每日收益累乘出来。",
+        background: [
+          "target_weight 是策略今天算出的目标仓位，但今天收盘后才知道今天的完整价格信息，所以不能用它赚今天的收益。",
+          "held_weight = target.shift(1) 的意思是：今天实际持有的是昨天已经决定的仓位。这是避免未来函数的核心。",
+          "market_returns 是价格涨跌幅。strategy_returns = held_weight * market_returns - costs。",
+          "equity 是净值曲线。它从 initial_capital 开始，把每天收益连续乘起来。"
+        ],
         todos: [
           "阅读 src/qtf/backtest.py。",
           "找到 target.shift(1) 这一行。",
-          "手算一个三天价格例子，再和测试结果对照。"
+          "阅读 tests/test_backtest.py 里的三天价格测试。",
+          "手算 100、110、121 三天价格下买入持有的结果。"
         ],
         command: "python -m pytest tests/test_backtest.py -q",
         doneRule: "如果你能解释为什么第一天 held_weight 是 0，而不是 1，本步完成。",
         files: ["src/qtf/backtest.py", "tests/test_backtest.py"],
-        concepts: ["未来函数：使用当时还不知道的信息。", "pct_change：价格收益率。", "turnover：仓位变化，用来估算交易成本。"],
+        concepts: [
+          "未来函数：使用当时还不知道的信息。",
+          "pct_change：价格收益率。",
+          "turnover：仓位变化，用来估算交易成本。",
+          "equity：策略账户净值随时间变化。"
+        ],
+        questions: [
+          "如果不使用 shift(1)，回测会乐观在哪里？",
+          "为什么换手越多，交易成本通常越高？",
+          "净值曲线和每日收益是什么关系？"
+        ],
         pitfall: "很多看起来惊人的策略，其实只是未来函数。shift(1) 是入门阶段最值得养成的警觉。"
       },
       {
         phase: "指标",
-        time: "35 分钟",
+        time: "45 分钟",
         title: "用指标描述策略表现",
         goal: "收益不是唯一目标。你还要同时看波动、回撤、夏普和胜率，慢慢建立风险收益的感觉。",
+        why: "一个策略可能收益很高，但中途亏损巨大；另一个策略收益一般，但更稳定。指标帮助你把“感觉”变成可比较的数字。",
+        outcome: "你会知道 total_return、annualized_return、volatility、sharpe_ratio、max_drawdown 和 win_rate 各自描述什么。",
+        background: [
+          "total_return 看最终赚了多少，但不告诉你过程有多痛苦。",
+          "max_drawdown 看从历史高点跌到低点的最大幅度，是理解心理压力和风险的重要指标。",
+          "sharpe_ratio 试图衡量单位波动带来的收益，但它不是万能指标。",
+          "win_rate 胜率高不一定赚钱，因为单次亏损可能远大于单次盈利。"
+        ],
         todos: [
           "阅读 src/qtf/metrics.py。",
           "记录一次示例策略的 total_return 和 max_drawdown。",
-          "改动均线参数后比较指标变化。"
+          "改动均线参数后比较指标变化。",
+          "写下你更关心收益、回撤还是稳定性。"
         ],
         command: "python examples/run_moving_average.py",
-        doneRule: "如果你能解释最大回撤为什么通常是负数，本步完成。",
+        doneRule: "如果你能解释最大回撤为什么通常是负数，以及夏普比率为什么不能单独决定策略好坏，本步完成。",
         files: ["src/qtf/metrics.py", "examples/run_moving_average.py"],
-        concepts: ["总收益：最终净值相对初始净值的变化。", "最大回撤：从高点跌到低点的最大幅度。", "夏普比率：单位波动带来的超额收益。"],
-        pitfall: "不要只优化夏普或收益。样本内过度调参会让策略在历史里漂亮、在未来里难看。"
+        concepts: [
+          "总收益：最终净值相对初始净值的变化。",
+          "最大回撤：从高点跌到低点的最大幅度。",
+          "年化波动：收益波动换算到一年尺度。",
+          "夏普比率：单位波动带来的超额收益。"
+        ],
+        questions: [
+          "为什么只看总收益不够？",
+          "最大回撤对真实交易者有什么意义？",
+          "胜率高但亏钱的策略可能长什么样？"
+        ],
+        pitfall: "不要只优化某一个指标。样本内过度调参会让策略在历史里漂亮、在未来里难看。"
       },
       {
         phase: "实验",
-        time: "60 分钟",
+        time: "70 分钟",
         title: "写第一个你自己的策略",
         goal: "现在开始动手。先写一个非常简单的策略，比如价格高于 20 日均线时持有，否则空仓。",
+        why: "只有自己写一个策略，你才会真正理解框架的边界：策略负责产生信号，回测引擎负责执行和评估。",
+        outcome: "你会得到一个新策略类，并能用 BacktestEngine.run 调用它，输出与示例策略同样格式的结果。",
+        background: [
+          "新策略不需要知道交易成本怎么算，也不需要知道净值怎么算。它只需要按接口输出 target_weight。",
+          "简单策略是好事。你能手算、能解释、能测试，才知道它到底在做什么。",
+          "写策略时先从单一资产、单一规则开始。确认正确后，再加过滤条件、风控或多资产。",
+          "每次实验都要记录参数和结果，否则你很快会忘记哪个版本为什么好。"
+        ],
         todos: [
           "在 src/qtf/strategy.py 里新增一个策略类。",
           "让它继承 Strategy 并实现 generate_signals。",
-          "在 examples 里写一个新脚本调用它。"
+          "在 examples 里写一个新脚本调用它。",
+          "给这个策略补一个最小测试。"
         ],
         command: "class PriceAboveMovingAverageStrategy(Strategy):\n    def __init__(self, window=20):\n        self.window = window\n\n    def generate_signals(self, prices):\n        close = prices[\"close\"]\n        ma = close.rolling(self.window).mean()\n        signal = (close > ma).astype(float)\n        signal[ma.isna()] = 0.0\n        return signal.rename(\"target_weight\")",
         doneRule: "如果新策略可以被 BacktestEngine.run 调用，并输出 summary，本步完成。",
-        files: ["src/qtf/strategy.py", "examples/"],
-        concepts: ["继承：复用 Strategy 接口。", "滚动窗口：只用最近一段历史计算信号。", "实验记录：每次改动都记录参数和结果。"],
-        pitfall: "先让策略简单到你能手算。复杂策略不是高级的标志，可解释、可验证才是。"
+        files: ["src/qtf/strategy.py", "examples/", "tests/test_backtest.py"],
+        concepts: [
+          "继承：复用 Strategy 接口。",
+          "滚动窗口：只用最近一段历史计算信号。",
+          "实验记录：每次改动都记录参数和结果。",
+          "单元测试：用小例子保护核心行为。"
+        ],
+        questions: [
+          "这个策略什么时候持有，什么时候空仓？",
+          "如果 window 很小，信号会更敏感还是更迟钝？",
+          "你准备怎样测试它没有偷看未来？"
+        ],
+        pitfall: "复杂策略不是高级的标志。先让策略简单到你能手算，可解释、可验证才是第一优先级。"
       },
       {
         phase: "真实数据",
         time: "90 分钟",
         title: "接入一份真实 CSV 行情",
         goal: "用真实数据替换合成数据。先从 CSV 开始，因为文件是可检查、可复现、最适合学习的形式。",
+        why: "合成数据适合验证代码结构，真实数据才会暴露金融世界的麻烦：缺失、复权、异常价格、交易日不连续。",
+        outcome: "你会用 load_price_csv 读取自己的行情文件，并用同一个策略和回测引擎得到结果。",
+        background: [
+          "推荐 CSV 至少包含 date 和 close 两列。date 表示日期，close 表示对应日期的收盘价。",
+          "先不要急着接实时 API。文件数据更容易检查，也更容易复现实验。",
+          "股票数据最好使用复权收盘价。否则拆股和分红会让价格序列出现非交易原因的大跳变。",
+          "每次实验都应该记录数据来源和下载日期。数据版本变了，结果也可能变。"
+        ],
         todos: [
           "准备一个至少包含 date 和 close 两列的 CSV。",
           "用 load_price_csv 读取它。",
-          "把示例脚本里的 make_synthetic_prices 替换成 CSV 数据。"
+          "把示例脚本里的 make_synthetic_prices 替换成 CSV 数据。",
+          "确认同一个 CSV 每次运行得到同样结果。"
         ],
         command: "from qtf.data import load_price_csv\nprices = load_price_csv(\"data/your_prices.csv\")\nresult = engine.run(prices, strategy)\nprint(result.summary())",
         doneRule: "如果同一个 CSV 每次运行都得到相同结果，本步完成。",
         files: ["src/qtf/data.py", "examples/run_moving_average.py"],
-        concepts: ["可复现：同样输入得到同样输出。", "数据供应商：不同来源的价格定义可能不同。", "复权价格：股票回测通常必须考虑分红和拆股。"],
+        concepts: [
+          "可复现：同样输入得到同样输出。",
+          "数据供应商：不同来源的价格定义可能不同。",
+          "复权价格：股票回测通常必须考虑分红和拆股。",
+          "数据版本：同一标的在不同下载时间可能被修正。"
+        ],
+        questions: [
+          "你的 CSV 里 close 是复权还是未复权？",
+          "如果某天价格缺失，你希望框架怎么处理？",
+          "为什么先用文件，而不是直接接实时行情？"
+        ],
         pitfall: "不要混用未复权和复权价格。股票长期回测里，这会严重扭曲收益。"
       },
       {
@@ -673,20 +913,39 @@
         time: "2 小时",
         title: "决定下一轮工程方向",
         goal: "第一轮闭环完成后，你可以选择扩展方向。最推荐先做结果图表和实验记录，因为它们会立刻提高学习效率。",
+        why: "框架的价值在于演化。第一版只要小而正确；第二版开始，要让你更快比较实验、更容易发现风险。",
+        outcome: "你会选出一个明确的下一步功能，并知道它解决什么问题、怎么验证它是否完成。",
+        background: [
+          "图表能让你看到净值曲线和回撤曲线，比只看数字更直观。",
+          "参数扫描能帮你观察策略对参数是否敏感，但也更容易过拟合。",
+          "实验记录能保存每次运行的参数、数据、指标，避免结果散落在终端里。",
+          "多资产、风控和实盘接口都重要，但建议在研究闭环稳定后再加。"
+        ],
         todos: [
           "选择一个扩展方向：图表、多资产、风险控制、参数扫描或真实数据下载。",
           "把需求写成 3 到 5 条清晰功能。",
-          "每次只实现一个小功能，并补一个测试。"
+          "每次只实现一个小功能，并补一个测试。",
+          "把每次实验的参数和结果保存下来。"
         ],
         command: "推荐下一步：\n1. 画 equity 曲线和 drawdown 曲线\n2. 加入参数扫描 fast_window / slow_window\n3. 把每次实验结果保存成 CSV\n4. 再考虑多资产组合",
         doneRule: "如果你能明确下一轮要实现哪一个功能，并知道它验证什么问题，本步完成。",
         files: ["README.md", "src/qtf/backtest.py", "src/qtf/metrics.py"],
-        concepts: ["实验管理：记录参数、数据版本和结果。", "风险控制：限制亏损和极端仓位。", "多资产组合：从单一标的扩展到资产权重矩阵。"],
+        concepts: [
+          "实验管理：记录参数、数据版本和结果。",
+          "风险控制：限制亏损和极端仓位。",
+          "多资产组合：从单一标的扩展到资产权重矩阵。",
+          "过拟合：在历史数据里调得太漂亮，未来表现变差。"
+        ],
+        questions: [
+          "你现在最想更快看到结果，还是更准确模拟交易？",
+          "如果只能加一个功能，哪个功能会最提高学习效率？",
+          "你准备用什么测试证明新功能可靠？"
+        ],
         pitfall: "不要太早追求实盘。先把研究闭环、测试、记录和风控补齐，后面接券商接口才有意义。"
       }
     ];
 
-    const storageKey = "qtf-interactive-guide-v1";
+    const storageKey = "qtf-interactive-guide-v2";
     let state = loadState();
     let activeIndex = state.activeIndex || 0;
 
@@ -697,11 +956,15 @@
     const timeBadge = document.getElementById("timeBadge");
     const lessonTitle = document.getElementById("lessonTitle");
     const lessonGoal = document.getElementById("lessonGoal");
+    const lessonWhy = document.getElementById("lessonWhy");
+    const lessonOutcome = document.getElementById("lessonOutcome");
+    const backgroundList = document.getElementById("backgroundList");
     const todoList = document.getElementById("todoList");
     const commandBlock = document.getElementById("commandBlock");
     const doneRule = document.getElementById("doneRule");
     const fileList = document.getElementById("fileList");
     const conceptList = document.getElementById("conceptList");
+    const questionList = document.getElementById("questionList");
     const pitfall = document.getElementById("pitfall");
     const completeCard = document.getElementById("completeCard");
 
@@ -758,9 +1021,13 @@
       timeBadge.textContent = step.time;
       lessonTitle.textContent = `${activeIndex + 1}. ${step.title}`;
       lessonGoal.textContent = step.goal;
+      lessonWhy.textContent = step.why;
+      lessonOutcome.textContent = step.outcome;
       commandBlock.textContent = step.command;
       doneRule.textContent = step.doneRule;
       pitfall.textContent = step.pitfall;
+
+      backgroundList.innerHTML = step.background.map((item) => `<li>${item}</li>`).join("");
 
       todoList.innerHTML = "";
       const todoState = state.todos[activeIndex] || {};
@@ -778,6 +1045,7 @@
           state.todos[activeIndex][todoIndex] = event.target.checked;
           maybeAutoComplete();
           renderProgress();
+          renderSteps();
           saveState();
         });
         todoList.appendChild(li);
@@ -785,6 +1053,7 @@
 
       fileList.innerHTML = step.files.map((file) => `<li><code>${file}</code></li>`).join("");
       conceptList.innerHTML = step.concepts.map((concept) => `<li>${concept}</li>`).join("");
+      questionList.innerHTML = step.questions.map((question) => `<li>${question}</li>`).join("");
       completeCard.className = "complete-card" + (state.done[activeIndex] ? " show" : "");
       completeCard.textContent = state.done[activeIndex]
         ? "这一步已经完成。你可以进入下一步，或者回头修改实验参数再跑一遍。"
@@ -826,6 +1095,7 @@
       if (!confirm("确定要清空所有勾选进度吗？")) return;
       state = { done: {}, todos: {}, activeIndex: 0 };
       activeIndex = 0;
+      localStorage.removeItem(storageKey);
       render();
     }
 
@@ -844,4 +1114,3 @@
   </script>
 </body>
 </html>
-
